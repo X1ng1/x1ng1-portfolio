@@ -1,4 +1,5 @@
 import ProjectCard from "./components/ProjectCard";
+import CopyButton from "./components/CopyButton";
 import { projects } from "./data/projects";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -9,11 +10,11 @@ export default function Page2() {
       {/* Top / Hero Section */}
       <section className="relative z-20 min-h-screen rounded-b-[4rem] bg-gradient-to-b from-blue-950 to-sky-400 flex items-center justify-center px-6 py-12">
         <div className="flex flex-col items-center gap-6 text-white max-w-3xl text-center md:gap-10">
-          <img src="/x1ng1-portfolio/hatsune.jpg" alt="pfp" width={220} height={220} className="rounded-full w-40 h-40 object-cover md:w-56 md:h-56" />
+          <img src="/x1ng1-portfolio/pfp.jpg" alt="pfp" width={220} height={220} className="rounded-full w-40 h-40 object-cover md:w-56 md:h-56" />
           <div>
             <h1 className="text-4xl font-thin sm:text-5xl md:text-6xl">JESSICA CHEN</h1>
           </div>
-          <div className="max-w-xl text-sm leading-7 text-slate-100 sm:text-base md:text-lg">
+          <div className="max-w-xl text-base leading-7 text-slate-100 sm:text-lg md:text-xl">
             <p>
               Hi! I'm Jessica, a recent Computer Science graduate from Hunter College.
               I have hands-on experience building full-stack applications and creating intuitive,
@@ -25,8 +26,8 @@ export default function Page2() {
           </div>
           <div className="flex flex-col items-center gap-10">
             <div className="flex flex-col items-center gap-5">
-              <h2 className="text-2xl">LINKS</h2>
-              <div className="flex flex-row items-center gap-8">
+              <h2 className="text-3xl">LINKS</h2>
+              <div className="flex flex-row items-center gap-8 text-base sm:text-lg">
                 <a href="https://github.com/X1ng1" className="flex items-center gap-2 hover:text-taupe-500">
                   <FaGithub size={24} />
                   <span>GitHub - X1ng1</span>
@@ -37,18 +38,18 @@ export default function Page2() {
                 </a>
               </div>
             </div>
-            <div className="flex flex-col items-center gap-5">
-              <h2 className="text-2xl">CONTACT INFO</h2>
-              <p>chenjessicany@gmail.com</p>
-              <p>&#40;929&#41;363-8020</p>
+            <div className="flex flex-col items-center gap-5 text-base sm:text-lg">
+              <h2 className="text-3xl">CONTACT INFO</h2>
+              <CopyButton text="chenjessicany@gmail.com" label="email" />
+              <CopyButton text="(929) 363-8020" label="phone number" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Duck Section */}
-      <section className="h-screen sticky top-0">
-        <div className="absolute inset-0 bg-[url('/x1ng1-portfolio/duck.png')] bg-cover bg-center" />
+      <section className="h-screen sticky top-0 -mt-16">
+        <div className="absolute inset-0 bg-[url('/x1ng1-portfolio/duck-booty.jpg')] bg-cover bg-center" />
       </section>
 
       {/* Projects Section */}
@@ -68,6 +69,7 @@ export default function Page2() {
                 image={project.image}
                 link={project.link}
                 demoLink={project.demoLink}
+                problem={project.problem}
                 description={project.description}
                 responsibilities={project.responsibilities}
                 reversed={index % 2 === 1}
